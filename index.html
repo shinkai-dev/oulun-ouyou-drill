@@ -149,9 +149,27 @@ section{margin-top:34px}
 .qcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
 .qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .qmeta .src{font-size:.8rem;color:var(--faint)}
-.qtext{font-size:1.16rem;font-weight:700;line-height:1.85;margin:0 0 22px;white-space:pre-wrap}
+.qtext{font-size:1.16rem;font-weight:700;line-height:1.85;margin:0 0 22px;min-width:0}
+.qbody{white-space:pre-wrap;overflow-wrap:anywhere}
+.qnote{color:var(--faint);font-size:.85rem;font-weight:400;line-height:1.6;margin:10px 0 0;overflow-wrap:anywhere}
+/* 問題文の中の表・図・条件などを、本文から分けたカードで見せる */
+.qfig{margin:16px 0 4px;background:linear-gradient(180deg,rgba(94,234,212,.09),rgba(11,21,40,.72));border:1.5px solid rgba(94,234,212,.5);border-radius:16px;padding:16px;min-width:0}
+.qfig-title{display:inline-block;background:var(--mint);color:#052e2b;font-weight:900;border-radius:999px;padding:2px 14px;font-size:.9rem;line-height:1.5;margin-bottom:12px;overflow-wrap:anywhere}
+.qfig-cap{color:var(--cream);font-size:.9rem;font-weight:700;line-height:1.6;margin:0 0 8px;overflow-wrap:anywhere}
+.qfig-body{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;font-size:.98rem;line-height:1.85;color:var(--text)}
+.qfig-body.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.65}
+.qfig table{width:100%;max-width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.55;font-weight:500}
+.qfig caption{text-align:left;color:var(--cream);font-weight:700;font-size:.9rem;padding:0 0 8px}
+.qfig th,.qfig td{border:1px solid var(--line);padding:8px 10px;overflow-wrap:anywhere;min-width:0;vertical-align:middle}
+.qfig th{background:rgba(94,234,212,.16);color:var(--cream);font-weight:900;text-align:center}
+.qfig td{text-align:center;background:rgba(11,21,40,.45)}
+.qfig td:first-child{text-align:left;font-weight:700}
+.qfig tr.qfig-section td{background:rgba(251,191,36,.14);color:var(--cream);font-weight:900;text-align:left}
+.qfig table + table,.qfig table + .qfig-body,.qfig .qfig-body + table{margin-top:14px}
+.review-item .qtext{font-size:1rem;margin:0 0 10px}
 .choices{display:grid;gap:12px}
-.choice{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:#0e1a33;border:1.5px solid var(--line);color:var(--text);border-radius:16px;padding:16px 18px;line-height:1.65;transition:border-color .15s,background .15s}
+.choice{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-width:0;background:#0e1a33;border:1.5px solid var(--line);color:var(--text);border-radius:16px;padding:16px 18px;line-height:1.65;transition:border-color .15s,background .15s}
+.choice>span:last-child{min-width:0;overflow-wrap:anywhere}
 .choice:hover{border-color:#3b548c}
 .choice .key{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900}
 .choice.sel{border-color:var(--blue);background:rgba(96,165,250,.12)}
@@ -218,7 +236,15 @@ footer{margin-top:44px;color:var(--faint);font-size:.85rem;text-align:center;lin
   .qcard{padding:22px 18px}
   .bar-row{grid-template-columns:88px 1fr 48px}
 }
-@media (max-width:460px){.road{grid-template-columns:1fr}.count .num{font-size:1.55rem}}
+@media (max-width:460px){
+  .road{grid-template-columns:1fr}.count .num{font-size:1.55rem}
+  .qtext{font-size:1.05rem;line-height:1.8}
+  .qfig{padding:12px;border-radius:14px}
+  .qfig table{font-size:.85rem}
+  .qfig th,.qfig td{padding:6px 4px}
+  .qfig-body{font-size:.94rem}
+  .choice{padding:14px}
+}
 </style>
 </head>
 <body>
@@ -349,7 +375,7 @@ footer{margin-top:44px;color:var(--faint);font-size:.85rem;text-align:center;lin
       <div class="grid2" style="margin-top:16px">
         <div class="card">
           <h3>JSONを読み込む</h3>
-          <p>起動時に <code>assets/data/index.json</code> を読み、そこに書かれた問題ファイルを自動で取り込むよ<br>手元のファイルを選んで追加することもできるよ</p>
+          <p><code>assets/data/index.json</code> を読み、そこに書かれた問題ファイルを自動で取り込むよ<br>index.htmlを直接開くとJSONを読み込めないので、サーバー経由（GitHub PagesやLive Serverなど）で開いてね<br>手元のファイルを選んで追加することもできるよ</p>
           <input type="file" id="jsonFile" accept=".json,application/json" aria-label="問題JSONファイル">
           <p id="importMsg" aria-live="polite" style="margin:6px 0 0"></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
@@ -399,7 +425,7 @@ footer{margin-top:44px;color:var(--faint);font-size:.85rem;text-align:center;lin
       <div class="progress" aria-hidden="true"><i id="progBar" style="width:0%"></i></div>
       <div class="qcard">
         <div class="qmeta"><span class="tag tech" id="qField">テクノロジ系</span><span class="src" id="qSrc"></span></div>
-        <p class="qtext" id="qText"></p>
+        <div class="qtext" id="qText"></div>
         <div class="choices" id="choices" role="group" aria-label="選択肢"></div>
         <div class="feedback" id="feedback" aria-live="polite">
           <h3 id="fbTitle"></h3>
@@ -730,13 +756,239 @@ function refreshCounts(){
   renderRoad();
 }
 
+/* ---------- 問題文の表・図をカードに分ける ----------
+   過去問データでは表や図が「〔表〕単位 個（部品／製品X／製品Y）A／3／2、B／1／2」や
+   「[図：…]」のように問題文へ埋め込まれている。本文と分けてカードで見せ、
+   表として読めるものは本物のテーブルに描き直す。データ自体は変えない */
+var QFIG_OVERRIDES={
+"R05A04":[{intro:"4×4のデータビットと、各行の右端・各列の下端に付けたパリティビット（網掛け）",head:["","列1","列2","列3","列4","行パリティ"],rows:[["1行目","1","0","0","0","1"],["2行目","0","1","1","0","0"],["3行目","0","0","1","0","1"],["4行目","1","1","0","1","1"],["列パリティ","0","0","0","1",""]]}],
+"R05A05":[{head:["要素番号","elem","next","prev"],rows:[["1","A","4","0"],["2","F","0","5"],["3","D","5","4"],["4","B","3","1"],["5","E","2","3"],["6","空欄","空欄","空欄"]],after:"Head は1、Tail は2"}],
+"R05A17":[{head:["選択肢","タスクA 最大実行時間","タスクA 周期","タスクB 最大実行時間","タスクB 周期"],rows:[["ア","2","4","3","8"],["イ","3","6","4","9"],["ウ","3","5","5","13"],["エ","4","6","5","15"]]}],
+"R05A23":[{head:["A","B","C","Y"],rows:[["0","0","0","0"],["0","0","1","0"],["0","1","0","0"],["0","1","1","1"],["1","0","0","0"],["1","0","1","1"],["1","1","0","1"],["1","1","1","1"]],after:"選択肢は回路図で、論理式で表すと次のとおり\nア：Y＝A・B＋B・C＋C・A\nイ：Y＝(A⊕B)＋(B⊕C)＋(C⊕A)\nウ：Y＝NOT((A＋B)(B＋C)(C＋A))\nエ：Y＝NOT((A⊕B)・(B⊕C)・(C⊕A))"}],
+"R05A29":[{tables:[{caption:"製品表",head:["製品番号","製品名","価格"],rows:[["AB1805","CD-ROM ドライブ","15,000"],["CC5001","デジタルカメラ","65,000"],["MZ1000","プリンタ A","54,000"],["XZ3000","プリンタ B","78,000"],["ZZ9900","イメージスキャナ","98,000"]]},{caption:"在庫表",head:["倉庫","製品番号","在庫数"],rows:[["WH100","AB1805","20"],["WH100","CC5001","200"],["WH100","ZZ9900","130"],["WH101","AB1805","150"],["WH101","XZ3000","30"],["WH102","XZ3000","20"],["WH102","ZZ9900","10"],["WH103","CC5001","40"]]}]}],
+"R05A30":[{head:["トランザクション","処理"],rows:[["T1","Read 10、Write 20"],["T2","Read 10、Write 20"],["T3","Read 100"],["T4","Read 100"],["T5","Read 20、Write 10"],["T6","Read 20、Write 10"]],after:"時系列\nT1 はチェックポイントより前に開始しチェックポイント前にコミット\nT2 はチェックポイント前に開始しチェックポイント後、障害発生前にコミット\nT3 はチェックポイント後に開始し障害発生時点で未コミット\nT4 はチェックポイント前に開始し障害発生時点で未コミット\nT5 はチェックポイント後に開始し障害発生前にコミット\nT6 はチェックポイント後に開始し障害発生時点で未コミット"}],
+"R05A32":[{head:["選択肢","宛先 IP アドレス","送信元 IP アドレス","宛先ポート番号","送信元ポート番号"],rows:[["ア","○","○","",""],["イ","○","","○",""],["ウ","","○","","○"],["エ","","","○","○"]]}],
+"R05S14":[{caption:"単位：秒",head:["ジョブ","CPU の処理時間","磁気ディスク装置の処理時間"],rows:[["A","3","7"],["B","12","10"]]}],
+"R05S17":[{head:["割当てステップ","参照ページ","実記憶ページの状態"],rows:[["1","1","1，－，－"],["2","4","1，4，－"],["3","2","1，4，2"],["4","4",""],["5","1",""],["6","3","太枠部分（ここを答える）"]]}],
+"R05S30":[{tables:[{caption:"“注文”表",head:["列","キー"],rows:[["注文番号","主キー"],["注文日",""],["顧客番号","外部キー"]]},{caption:"“注文明細”表",head:["列","キー"],rows:[["注文番号","主キーかつ外部キー"],["明細番号","主キー"],["商品番号","外部キー"],["数量",""]]}]}],
+"R05S47":[{match:"決定表",head:["条件＼列","1","2","3","4","5","6","7","8"],rows:[["上得意客である","Y","Y","Y","Y","N","N","N","N"],["高額取引である","Y","Y","N","N","Y","Y","N","N"],["現金取引である","Y","N","Y","N","Y","N","Y","N"],{s:"動作指定部（各列の該当する行にXを付ける）"},["値引きしない","","","","","","","",""],["元値の3%を値引きする","","","","","","","",""],["元値の6%を値引きする","","","","","","","",""],["元値の9%を値引きする","","","","","","","",""]],after:"選択肢はXの付け方の組合せを文章で表記したもの"}],
+"R05S53":[{head:["工程","工数比","期間比"],rows:[["システム要件定義","0.17","0.25"],["システム外部設計","0.21","0.21"],["システム内部設計","0.16","0.11"],["プログラム開発","0.16","0.11"],["システム結合","0.11","0.11"],["システムテスト","0.19","0.21"]]}],
+"R06A28":[{head:["表","列"],rows:[["顧客","顧客 ID、氏名、性別、生年月日"],["販売代理店別日別販売","販売代理店 ID、日付、商品 ID、販売数量"],["商品購入","顧客 ID、販売代理店 ID、商品 ID、購入数量"]]}],
+"R06A64":[{match:"シナリオ",head:["シナリオ","従業員","外部委託"],rows:[["a","4人","する"],["b","4人","しない"],["c","5人","する"],["d","5人","しない"]]}],
+"R06A72":[{caption:"単位：時間",head:["FROM＼TO","a","b","c","d"],rows:[["a","―","2","1","2"],["b","1","―","1","2"],["c","3","2","―","2"],["d","4","3","2","―"]]}],
+"R06A73":[{match:"構成表",caption:"単位：個",head:["","a","b","c"],rows:[["A","3","2","0"],["a","","1","2"]]},{match:"在庫表",caption:"単位：個",head:["品目","在庫量"],rows:[["A","100"],["a","100"],["b","300"],["c","400"]]}],
+"R06A75":[{caption:"単位：％、各欄は左がA社のシェア、右がB社のシェア",head:["A社＼B社","戦略b1","戦略b2"],rows:[["戦略a1","40 / 20","50 / 30"],["戦略a2","30 / 10","25 / 25"]]}],
+"R06A77":[{caption:"単位：億円",head:["項目","A社","B社"],rows:[["売上高","1,000","1,000"],["変動費","500","800"],["固定費","400","100"],["営業利益","100","100"]]}],
+"R06S17":[{caption:"資源の占有順序",head:["プロセス","X","Y","Z"],rows:[["A","1","2","3"],["B","1","2","3"],["C","2","3","1"],["D","3","2","1"]]}],
+"R06S54":[{head:["案","投資額","需要が拡大（70％）","需要が縮小（30％）"],rows:[["新規システム","100億円","収入 180億円","収入 50億円"],["既存システムの改修","50億円","収入 120億円","収入 40億円"]],after:"他の条件は考慮しない"}],
+"R06S55":[{match:"課金方式",head:["方式","課金"],rows:[["① 月間のサービス利用時間による従量課金","4,000円／時間"],["② 月間のトランザクション件数による従量課金","700円／件"],["③ 月末時点のディスク割当て量による従量課金","300円／GB"],["④ 月末時点の利用者ID数による従量課金","1,600円／ID"]]},{match:"想定利用状況",head:["項目","想定"],rows:[["サービス利用時間","250時間／月"],["トランザクション件数","1,500件／月"],["月末時点のディスク割当て量","3,300GB"],["月末時点の利用者ID数","650ID"]]}],
+"R06S64":[{caption:"キャッシュイン",head:["シナリオ","1年目","2年目","3年目","4年目","5年目"],rows:[["a","100","150","200","250","300"],["b","100","200","300","200","100"],["c","200","150","100","150","200"],["d","300","200","100","50","50"]]}],
+"R06S75":[{caption:"単位：個",head:["部品","X","Y"],rows:[["A","3","2"],["B","1","2"]]}],
+"R06S76":[{head:["項目","値"],rows:[["販売台数","2,500台"],["販売単価","200千円"],["固定費","150,000千円"],["変動費","100千円／台"]]}],
+"R06S77":[{caption:"単位：百万円",head:["項目","金額"],rows:[["売上高","500"],["材料費（変動費）","200"],["外注費（変動費）","100"],["製造固定費","100"],["総利益","100"],["販売固定費","80"],["利益","20"]]}],
+"R07A01":[{head:["AB＼CD","00","01","11","10"],rows:[["00","1","0","0","1"],["01","0","1","1","0"],["11","0","1","1","0"],["10","0","0","0","0"]]}],
+"R07A15":[{caption:"単位：秒",head:["ジョブ","到着時刻","処理時間"],rows:[["A","0","2"],["B","1","4"],["C","2","3"],["D","3","2"],["E","4","1"]]}],
+"R07A19":[{head:["ブロック","ロード時刻","最終参照時刻","参照回数"],rows:[["C0","0:00","0:08","10"],["C1","0:03","0:06","1"],["C2","0:04","0:05","3"],["C3","0:05","0:10","5"]]}],
+"R07A22":[{caption:"時間区間ごとの値",head:["信号","1","2","3","4","5","6","7"],rows:[["A","0","0","1","0","1","0","1"],["B","1","0","1","0","1","0","0"],["Y","1","1","0","1","0","1","1"]]}],
+"R07A54":[{match:"図の内容",head:["案","投資額","需要が大きい（確率60％）","需要が小さい（確率40％）"],rows:[["新規システム開発","50億円","収益80億円、分岐の終点30億円","収益40億円、分岐の終点−10億円"],["既存システム改修","20億円","収益40億円、分岐の終点20億円","収益20億円、分岐の終点0億円"]],after:"決定ノードは四角、機会ノードは丸、三角は分岐の終点"}],
+"R07A65":[{match:"表",head:["評価項目","重み","4段階評価の結果"],rows:[["省力化効果","5","目標どおり"],["期間の短縮","8","変わらず"],["情報の統合化","12","部分改善"]]}],
+"R07A70":[{head:["市場＼製品","既存製品","新規製品"],rows:[["既存市場","市場浸透戦略","新製品開発戦略"],["新規市場","新市場開拓戦略","多角化戦略"]]}],
+"R07A75":[{caption:"単位：個",head:["部品","X","Y"],rows:[["A","3","2"],["B","1","2"]]}],
+"R07A76":[{caption:"単位：百万円",head:["区分","項目","金額"],rows:[["資産の部","流動資産","6,000"],["資産の部","固定資産","4,000"],["負債・純資産の部","流動負債","4,500"],["負債・純資産の部","固定負債","2,000"],["負債・純資産の部","資本金","2,000"],["負債・純資産の部","資本剰余金","1,000"],["負債・純資産の部","利益剰余金","500"]]}],
+"R07A77":[{head:["製品","販売単価","変動費","製造時間"],rows:[["A","30,000円","18,000円／個","8時間／個"],["B","25,000円","10,000円／個","12時間／個"]]}],
+"R07S08":[{head:["コンピュータ","CPU クロック周期","CPI"],rows:[["A","1ナノ秒","4.0"],["B","4ナノ秒","0.5"]]}],
+"R07S16":[{head:["","a","b","c","d"],rows:[["OSS のソースコードを修正して作ったプログラム","○","○","○","×"],["OSS に静的にリンクしたプログラム","○","○","×","×"],["OSS に動的にリンクしたプログラム","○","×","×","×"]]}],
+"R07S31":[{head:["宛先ネットワーク","ネクストホップ"],rows:[["0.0.0.0/0","10.1.0.1"],["192.168.0.0/16","10.1.0.2"],["192.168.1.0/24","10.1.0.3"],["192.168.1.0/26","10.1.0.4"]]}],
+"R07S43":[{intro:"左に OSI 基本参照モデルの上位層（アプリケーション層）から下位層（物理層）への矢印、右に A〜D の4つの積み重ね（上から順に）",head:["図","上から順に"],rows:[["A","IPsec、L2TP、TLS"],["B","IPsec、TLS、L2TP"],["C","TLS、IPsec、L2TP"],["D","TLS、L2TP、IPsec"]]}],
+"R07S66":[{head:["フェーズ","契約形態"],rows:[["要件定義","a"],["システム外部設計","準委任型又は請負型"],["システム内部設計","b"],["ソフトウェア設計、プログラミング、ソフトウェアテスト","請負型"],["システム結合","c"],["システムテスト","準委任型又は請負型"],["運用テスト","d"]]}],
+"R07S69":[{match:"図",intro:"ビジネスモデルキャンバス",head:["区分","内容"],rows:[["KP","カーディーラー、提携駐車場"],["KA","維持・メンテナンス"],["KR","空欄 a"],["VP","空欄 b"],["CR","会員制度"],["CH","Web サイト"],["CS","空欄 c"],["C$","調達・維持・メンテナンス費用、駐車場代"],["R$","空欄 d"]]}],
+"R07S76":[{caption:"単位：百万円",head:["会社","売上高","営業利益","総資産"],rows:[["卸売業 A 社","800","20","100"],["小売業 B 社","1,000","90","900"]]}]
+};
+function qfigBreaks(t,isMain){
+  t=String(t);
+  if(isMain){
+    /* 本文中の「・」の列挙だけ行に分ける、それ以外は元のまま */
+    return t.replace(/。・/g,"。\n・").replace(/ ・/g,"\n・");
+  }
+  return t.replace(/。(?=[^\n])/g,"。\n")
+          .replace(/([^\n①②③④⑤⑥⑦⑧⑨～・、])([②③④⑤⑥⑦⑧⑨])/g,"$1\n$2");
+}
+function qfigTableHTML(t){
+  var html="<table>";
+  if(t.caption)html+="<caption>"+esc(t.caption)+"</caption>";
+  if(t.head)html+="<thead><tr>"+t.head.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")+"</tr></thead>";
+  html+="<tbody>"+t.rows.map(function(r){
+    if(r&&r.s)return '<tr class="qfig-section"><td colspan="'+(t.head?t.head.length:1)+'">'+esc(r.s)+"</td></tr>";
+    return "<tr>"+r.map(function(c){return "<td>"+esc(c)+"</td>";}).join("")+"</tr>";
+  }).join("")+"</tbody></table>";
+  return html;
+}
+function qfigGenericTable(body){
+  var lines=body.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  var i,rows,head,parts;
+  /* 行ごとの「項目：値」 */
+  if(lines.length>=2&&lines.every(function(l){return /^[^：。]{1,32}：.+$/.test(l);})){
+    rows=lines.map(function(l){var k=l.indexOf("：");return [l.slice(0,k).replace(/^[・\-]\s*/,""),l.slice(k+1)];});
+    return qfigTableHTML({rows:rows});
+  }
+  if(body.indexOf("。")>=0)return null;
+  /* 見出し行が「A／B／C」、次の行に「x／y／z，…」 */
+  if(lines.length>=2&&lines[0].indexOf("／")>0){
+    head=lines[0].split("／").map(function(s){return s.trim();});
+    rows=lines.slice(1).join("").split("，").map(function(r){
+      return r.split("／").map(function(s){return s.trim();});
+    }).filter(function(r){return r.join("");});
+    if(rows.length&&rows.every(function(r){return r.length===head.length;}))
+      return qfigTableHTML({head:head,rows:rows});
+  }
+  /* 「A／B：x／y、x／y」 */
+  var m=/^([^：]+／[^：]+)：(.+)$/.exec(body.replace(/\n/g,""));
+  if(m){
+    head=m[1].split("／").map(function(s){return s.trim();});
+    rows=m[2].split("、").map(function(r){
+      return r.split("／").map(function(s){return s.trim();});
+    }).filter(function(r){return r.join("");});
+    if(rows.length&&rows.every(function(r){return r.length===head.length;}))
+      return qfigTableHTML({head:head,rows:rows});
+  }
+  /* 「項目：値／項目：値」 */
+  parts=body.split("／").map(function(s){return s.trim();}).filter(Boolean);
+  if(parts.length>=2&&parts.every(function(p){return /^[^：]{1,40}：.+$/.test(p);})){
+    rows=parts.map(function(p){var k=p.indexOf("：");return [p.slice(0,k),p.slice(k+1)];});
+    return qfigTableHTML({rows:rows});
+  }
+  /* 「項目：値、項目：値」 */
+  parts=body.split("、").map(function(s){return s.trim();}).filter(Boolean);
+  if(parts.length>=3&&parts.every(function(p){return /^[^：]{1,32}：.+$/.test(p);})){
+    rows=parts.map(function(p){var k=p.indexOf("：");return [p.slice(0,k),p.slice(k+1)];});
+    return qfigTableHTML({rows:rows});
+  }
+  /* 「x ／ y、x ／ y」の行の並び */
+  if(parts.length>=2){
+    rows=parts.map(function(p){return p.split("／").map(function(s){return s.trim();});});
+    var n=rows[0].length;
+    if(n>=2&&rows.every(function(r){return r.length===n;}))
+      return qfigTableHTML({rows:rows});
+  }
+  return null;
+}
+function qfigBodyHTML(title,sub,body){
+  var html="";
+  if(sub)html+='<p class="qfig-cap">'+esc(sub)+"</p>";
+  if(!body)return html;
+  var trimmed=body.trim();
+  if(trimmed.charAt(0)==="{"){
+    try{trimmed=JSON.stringify(JSON.parse(trimmed),null,2);}catch(e){}
+    return html+'<div class="qfig-body mono">'+esc(trimmed)+"</div>";
+  }
+  if(/SQL|HTTP/.test(title)||/^(SELECT|CREATE|GET)\b/.test(trimmed)){
+    return html+'<div class="qfig-body mono">'+esc(trimmed)+"</div>";
+  }
+  var table=qfigGenericTable(trimmed);
+  if(table)return html+table;
+  return html+'<div class="qfig-body">'+esc(qfigBreaks(trimmed))+"</div>";
+}
+function questionHTML(q){
+  var text=String((q&&q.question)||""),id=(q&&q.id)||"";
+  var re=/〔([^〕]*)〕|\[(図が必須の問題|カルノー図|図|表)(（[^）]*）)?(?:：([^\]]*))?\]/g;
+  var parts=[],current=null,last=0,m;
+  function pushBody(txt){
+    if(!txt)return;
+    if(current){current.rest+=txt;return;}
+    var prev=parts[parts.length-1];
+    if(prev&&prev.type==="body")prev.text+=txt;
+    else parts.push({type:"body",text:txt});
+  }
+  while((m=re.exec(text))!==null){
+    var before=text.slice(last,m.index);
+    last=re.lastIndex;
+    var after=text.slice(last);
+    var label,inner="";
+    if(m[1]!==undefined){
+      label=m[1];
+      /* 文の途中で名前を指しているだけの〔…〕は、本文のまま残す */
+      if(label.indexOf("：")===-1&&/^[にをはがのへと]/.test(after)&&before&&!/[。\n]$/.test(before)){
+        pushBody(before+"〔"+label+"〕");
+        continue;
+      }
+    }else{
+      label=m[2]+(m[3]||"");
+      inner=m[4]||"";
+    }
+    pushBody(before);
+    var title=label,body0=inner;
+    if(m[1]!==undefined){
+      var ci=label.indexOf("：");
+      if(ci>0&&ci<=16&&label.slice(0,ci).indexOf("。")===-1&&label.slice(0,ci).indexOf("（")===-1){
+        title=label.slice(0,ci);body0=label.slice(ci+1);
+      }else if(label.length>20&&label.indexOf("。")>0){
+        var di=label.indexOf("。");
+        title=label.slice(0,di);body0=label.slice(di+1);
+      }
+    }
+    /* 「図表問題：…」「注：…」は内容ではなく注記なので、小さく添える */
+    if(/^(図表問題|注)/.test(title)){
+      current=null;
+      parts.push({type:"note",text:(body0||label).trim()});
+      continue;
+    }
+    if(m[1]===undefined&&body0&&body0.length<40&&/(表|図)が必須/.test(body0)){
+      current=null;
+      parts.push({type:"note",text:body0.trim()});
+      continue;
+    }
+    current={type:"card",title:title.trim(),inner:body0,rest:""};
+    parts.push(current);
+  }
+  pushBody(text.slice(last));
+  /* カードの後ろに付く注記は、カード自体が内容を示すので省く */
+  var seenCard=false;
+  parts=parts.filter(function(p){
+    if(p.type==="card"){seenCard=true;return true;}
+    if(p.type==="note"&&seenCard)return false;
+    return true;
+  });
+  var used={};
+  return parts.map(function(p){
+    if(p.type==="body"){
+      var t=p.text.replace(/^\n+|\n+$/g,"");
+      if(!t.trim())return "";
+      return '<div class="qbody">'+esc(qfigBreaks(t,true))+"</div>";
+    }
+    if(p.type==="note")return '<div class="qnote">※'+esc(p.text)+"</div>";
+    var sub="",body;
+    var inner=p.inner.trim(),rest=p.rest.replace(/^\s+|\s+$/g,"");
+    if(rest&&inner&&inner.length<=24){sub=inner;body=rest;}
+    else body=(inner&&rest)?(inner+rest):(inner||rest);
+    if(/図表問題/.test(sub))sub="";
+    body=body.replace(/^図表問題[、：]?\s*/,"")
+             .replace(/^(表|図)の内容を文章で(記載|表記)[。、]?\s*/,"")
+             .replace(/。?(図|表)が必須の問題(だよ)?。?$/,"")
+             .replace(/。?図が必須。?$/,"")
+             .trim();
+    var list=QFIG_OVERRIDES[id],ov=null;
+    if(list)for(var i=0;i<list.length;i++){
+      if(!used[i]&&(!list[i].match||p.title.indexOf(list[i].match)>=0)){used[i]=true;ov=list[i];break;}
+    }
+    var innerHtml;
+    if(ov){
+      innerHtml=(ov.intro?'<div class="qfig-body">'+esc(qfigBreaks(ov.intro))+"</div>":"")
+        +(ov.tables?ov.tables.map(qfigTableHTML).join(""):qfigTableHTML(ov))
+        +(ov.after?'<div class="qfig-body">'+esc(qfigBreaks(ov.after))+"</div>":"");
+    }else{
+      innerHtml=qfigBodyHTML(p.title,sub,body);
+    }
+    return '<div class="qfig"><span class="qfig-title">'+esc(p.title)+"</span>"+innerHtml+"</div>";
+  }).join("");
+}
+
 function renderQ(){
   var q=session.qs[session.idx];
   $("quizPos").textContent=(session.idx+1)+" / "+session.qs.length;
   $("progBar").style.width=(session.idx/session.qs.length*100)+"%";
   var f=$("qField");f.textContent=q.field+"、"+q.category;f.className="tag "+fieldClass(q.field);
   $("qSrc").textContent=sourceLabel(q);
-  $("qText").textContent=q.question;
+  $("qText").innerHTML=questionHTML(q);
   $("feedback").className="feedback";
   $("prevBtn").hidden=!(session.mode==="mock"&&session.idx>0);
   var keys=["ア","イ","ウ","エ"];
@@ -882,7 +1134,7 @@ function finish(){
     var status=w.ok&&w.unknown?"正解したけど「わからない」に残したよ"
       :(w.chosen===undefined?"「わからない」で答えを見たよ"
       :(w.unknown?"間違いで、「わからない」にも入れたよ":"間違いだよ"));
-    return '<div class="review-item"><p class="q">'+esc(w.q.question)+'</p>'
+    return '<div class="review-item"><div class="qtext">'+questionHTML(w.q)+'</div>'
       +'<p style="color:var(--faint);font-size:.85rem">'+esc(sourceLabel(w.q))+'</p>'
       +'<p>'+status+'</p>'
       +(w.chosen===undefined?'<p>あなたの答えはないよ</p>':'<p>あなたの答えは「'+keys[w.chosen]+"、"+esc(w.q.choices[w.chosen])+'」</p>')
@@ -1016,7 +1268,7 @@ function mergeQuestions(list){
   if(added)refreshCounts();
   return added;
 }
-/* 読み込みが終わる前に始めると、埋め込みのオリジナル演習だけから
+/* 読み込みが終わる前に始めると、HTML内のオリジナル演習だけから
    出題されてしまうので、開始は読み込み完了まで待たせる */
 var dataLoadState="loading",pendingStart=null;
 function setStartEnabled(enabled){
@@ -1038,13 +1290,20 @@ function finishDataLoad(ok){
   refreshCounts();
   if(pendingStart){var fn=pendingStart;pendingStart=null;fn();}
 }
+/* 過去問JSONは assets/data 配下の別ファイルを fetch で読み込む
+   index.htmlを直接開く file:// では fetch がCORSで止まるので、
+   読み込めなかったときはサーバー経由で開く案内を出す */
 function autoLoadData(){
   setStartEnabled(false);
-  if(!window.fetch){finishDataLoad(false);return;}
+  if(!window.fetch){
+    finishDataLoad(false);
+    showLoadFailure();
+    return;
+  }
   var timedOut=false;
   var timer=setTimeout(function(){
     timedOut=true;
-    $("importMsg").textContent="過去問の読み込みに時間がかかってるよ、今はオリジナル演習だけで出題するよ";
+    $("importMsg").textContent="過去問の読み込みに時間がかかってるよ、今はオリジナル演習だけで出題するよ（index.htmlを直接開いている場合は、サーバー経由で開いてね）";
     finishDataLoad(false);
   },15000);
   fetch("data:application/json;base64,ewogImZpbGVzIjogWwogICJzYW1wbGUuanNvbiIsCiAgImEtcjA1LXNwcmluZy5qc29uIiwKICAiYS1yMDUtYXV0dW1uLmpzb24iLAogICJhLXIwNi1zcHJpbmcuanNvbiIsCiAgImEtcjA2LWF1dHVtbi5qc29uIiwKICAiYS1yMDctc3ByaW5nLmpzb24iLAogICJhLXIwNy1hdXR1bW4uanNvbiIKIF0KfQ==").then(function(r){if(!r.ok)throw new Error("no index");return r.json();})
@@ -1055,10 +1314,14 @@ function autoLoadData(){
     }));
   }).then(function(datas){
     clearTimeout(timer);
-    var total=0;
-    datas.forEach(function(d){if(d)total+=mergeQuestions(Array.isArray(d)?d:d.questions);});
-    if(total)$("importMsg").textContent="起動時に"+total+"問を取り込んだよ、今は全部で"+QUESTIONS.length+"問だよ";
-    if(timedOut){dataLoadState="done";refreshCounts();return;}
+    var total=0,failedFiles=0;
+    datas.forEach(function(d){
+      if(d)total+=mergeQuestions(Array.isArray(d)?d:d.questions);
+      else failedFiles++;
+    });
+    if(total&&failedFiles)$("importMsg").textContent="起動時に"+total+"問を取り込んだよ、一部の問題ファイルを読み込めなかったよ、今は全部で"+QUESTIONS.length+"問だよ（index.htmlを直接開いている場合は、サーバー経由で開いてね）";
+    else if(total)$("importMsg").textContent="起動時に"+total+"問を取り込んだよ、今は全部で"+QUESTIONS.length+"問だよ";
+    if(timedOut){dataLoadState=total?"done":"failed";refreshCounts();return;}
     finishDataLoad(total>0);
     if(!total)showLoadFailure();
   }).catch(function(){
@@ -1069,8 +1332,8 @@ function autoLoadData(){
   });
 }
 function showLoadFailure(){
-  $("importMsg").textContent="過去問データを読み込めなかったよ、今はオリジナル演習だけ出題するよ、index.htmlを直接開いているときは読み込めないので、GitHub Pagesなどのサーバー経由で開いてね";
-  setSpeech("過去問を読み込めなかったよ\n今はオリジナル演習だけだよ");
+  $("importMsg").textContent="過去問データを読み込めなかったよ、今はオリジナル演習だけ出題するよ（index.htmlを直接開いている場合は、サーバー経由で開いてね）";
+  setSpeech("過去問を読み込めなかったよ\nサーバー経由で開いてね");
 }
 /* ---------- データ全削除、IndexedDBを含む ---------- */
 /* 保存に使うIndexedDBの名前は oulun-ouyou-drill にそろえること
