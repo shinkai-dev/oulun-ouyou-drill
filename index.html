@@ -424,7 +424,7 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:v
         <div class="stage ourun-stage" id="miniStage"></div>
         <div class="line"><span id="miniLine">一緒に考えよう</span><small id="miniSub">「わからない」は正解しても復習に残るよ</small></div>
       </div>
-      <div class="quiz-top">
+      <div class="quiz-top" id="quizTop">
         <span class="pill" id="quizMode">10問ドリル</span>
         <span class="pill"><b id="quizPos">1 / 10</b></span>
         <span class="grow"></span>
@@ -692,7 +692,12 @@ function show(view){
   document.querySelectorAll("[data-nav]").forEach(function(b){
     if(b.dataset.nav==="home"&&view==="home")b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);
+}
+function scrollToQuestion(){
+  var el=$("quizTop");
+  var y=el.getBoundingClientRect().top+window.pageYOffset-12;
+  window.scrollTo(0,Math.max(0,y));
 }
 
 /* ---------- セッション ---------- */
@@ -1068,10 +1073,10 @@ $("nextBtn").addEventListener("click",function(){
     else{$("miniLine").textContent=pick(LINES.bad);react("miniStage","worried");}
     return;
   }
-  if(session.idx<session.qs.length-1){session.idx++;renderQ();}
+  if(session.idx<session.qs.length-1){session.idx++;renderQ();scrollToQuestion();}
   else finish();
 });
-$("prevBtn").addEventListener("click",function(){if(session.idx>0){session.idx--;renderQ();}});
+$("prevBtn").addEventListener("click",function(){if(session.idx>0){session.idx--;renderQ();scrollToQuestion();}});
 $("unknownBtn").addEventListener("click",function(){
   if(!session)return;
   var idx=session.idx,q=session.qs[idx];
